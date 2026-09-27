@@ -9,8 +9,9 @@ import {
   FaTools,
   FaChartLine,
   FaLaptopCode,
+  FaJava,
 } from "react-icons/fa";
-import { SiJavascript } from "react-icons/si";
+import { SiJavascript, SiFirebase, SiNodedotjs } from "react-icons/si";
 import { MdAnalytics } from "react-icons/md";
 import { GiBrain } from "react-icons/gi";
 import { BsBraces } from "react-icons/bs";
@@ -21,10 +22,13 @@ import { BsBraces } from "react-icons/bs";
 const skills = [
   { icon: <FaReact />, name: "React" },
   { icon: <SiJavascript />, name: "JavaScript" },
+  { icon: <FaJava />, name: "Java" },
   { icon: <FaPython />, name: "Python" },
   { icon: <FaHtml5 />, name: "HTML" },
   { icon: <FaCss3Alt />, name: "CSS" },
   { icon: <FaDatabase />, name: "MySQL" },
+  { icon: <SiFirebase />, name: "Firebase" },
+  { icon: <SiNodedotjs />, name: "Node.js" },
   { icon: <MdAnalytics />, name: "Data Analytics" },
 ];
 

@@ -80,7 +80,7 @@ export default function About() {
             </span>{" "}
             with a strong passion for{" "}
             <span className="text-white font-semibold">
-              web development
+              Full Stack development
             </span>{" "}
             and{" "}
             <span className="text-white font-semibold">
@@ -109,13 +109,14 @@ export default function About() {
   className="mt-10 flex flex-wrap gap-4 justify-center md:justify-start"
 >
   {[
-    
-    { name: "Data Science", icon: "📊" },
-    { name: "Web Development", icon: "🌐" },
-    { name: "Data Analytics", icon: "📈" },
-    { name: "UI / UX Design", icon: "🎨" },
-{ name: "Artificial Intelligence", icon: "🧠" },
-  ].map((skill, index) => (
+  { name: "Data Science", icon: "📊" },
+  { name: "Web Development", icon: "🌐" },
+  { name: "Full Stack Development", icon: "💻" },
+  { name: "Data Analytics", icon: "📈" },
+  { name: "Database Management System", icon: "🗄️" },
+  { name: "Machine Learning", icon: "🎨" },
+  { name: "Artificial Intelligence", icon: "🧠" },
+].map((skill, index) => (
     <motion.div
       key={index}
       whileHover={{ scale: 1.1 }}

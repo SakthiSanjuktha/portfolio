@@ -17,7 +17,7 @@ const education = [
     title: "B.Tech – Artificial Intelligence & Data Science",
     institute: "M. Kumarasamy College of Engineering",
     period: "2023 – 2027",
-    score: "CGPA: 8.6",
+    score: "CGPA: 8.4",
     icon: <GiBrain />,
   },
   {

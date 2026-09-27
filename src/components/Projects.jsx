@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaReact,
-  FaPhp,
+  FaLaptopCode,
   FaChartLine,
   FaProjectDiagram,
 } from "react-icons/fa";
@@ -13,6 +13,7 @@ import cabImg from "../assets/project1.png";
 import trafficImg from "../assets/project2.png";
 import fareImg from "../assets/project3.png";
 import timeswapImg from "../assets/project4.png";
+import pimage from "../assets/pimage.png";
 
 /* ======================
    TECH → PROJECT DATA
@@ -31,8 +32,8 @@ const techMap = [
     ],
   },
   {
-    tech: "PHP & MySQL",
-    icon: <FaPhp />,
+    tech: "Full Stack Projects",
+    icon: <FaLaptopCode />,
     projects: [
       {
         name: "Cab Management System",
@@ -46,6 +47,12 @@ const techMap = [
         desc: "An agile-based microtask bartering platform where users exchange skills instead of money. Built with authentication, task posting, and credit-based exchanges.",
         link: "https://github.com/SakthiSanjuktha/TimeSwap-Agile_based_Microtask_Bartering_System",
       },
+      {
+  name: "POULTRIX",
+  image: pimage,
+  desc: "An IoT-driven wearable solution engineered for precision livestock farming to continuously track individual poultry health, reduce flock mortality, and prevent epidemic outbreaks.",
+  link: "https://github.com/SakthiSanjuktha/poultry_health_management",
+},
     ],
   },
   {
@@ -97,7 +104,7 @@ export default function TechProjectMap() {
   animate={{ y: [0, 40, 0], x: [0, -20, 0] }}
   transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
 >
-  <FaPhp />
+  <FaLaptopCode />
 </motion.div>
 
 <motion.div

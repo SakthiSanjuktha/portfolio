@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import {
   FaPaperPlane,
@@ -16,64 +16,69 @@ export default function Contact() {
   const [status, setStatus] = useState("");
 
   const sendEmail = (e) => {
-    e.preventDefault();
-    setStatus("sending");
+  e.preventDefault();
+  setStatus("sending");
 
-    emailjs
-      .sendForm(
-        "service_efsaduk",
-        "template_dihclum",
-        formRef.current,
-        "qRmZmjuMw1Wh2-eXC"
-      )
-      .then(
-        () => {
-          setStatus("success");
-          formRef.current.reset();
-        },
-        () => {
-          setStatus("error");
-        }
-      );
-  };
+  emailjs
+    .sendForm(
+      "service_efsaduk",
+      "template_dihclum",
+      formRef.current,
+      {
+        publicKey: "qRmZmjuMw1Wh2-eXC",
+      }
+    )
+    .then(
+      () => {
+        setStatus("success");
+        formRef.current.reset();
+      },
+      (error) => {
+        console.error("EmailJS Error:", error);
+        setStatus("error");
+      }
+    );
+};
 
   return (
-   <section
-  id="contact"
-  className="relative bg-neutral-950 px-8 py-28 text-white"
->
+    <section
+      id="contact"
+      className="relative bg-neutral-950 px-8 py-28 text-white"
+    >
       {/* 🌌 FLOATING BACKGROUND ICONS */}
-<div className="absolute inset-0 overflow-hidden pointer-events-none">
-  {/* Envelope */}
-  <motion.div
-    className="absolute top-24 left-16 text-accent/20 text-6xl"
-    animate={{ y: [0, -30, 0] }}
-    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-  >
-    <FaEnvelope />
-  </motion.div>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {/* Envelope */}
+        <motion.div
+          className="absolute top-24 left-16 text-accent/20 text-6xl"
+          animate={{ y: [0, -30, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <FaEnvelope />
+        </motion.div>
 
-  {/* Paper Plane */}
-  <motion.div
-    className="absolute bottom-32 right-24 text-accent/20 text-7xl"
-    animate={{ y: [0, 40, 0] }}
-    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-  >
-    <FaPaperPlane />
-  </motion.div>
+        {/* Paper Plane */}
+        <motion.div
+          className="absolute bottom-32 right-24 text-accent/20 text-7xl"
+          animate={{ y: [0, 40, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <FaPaperPlane />
+        </motion.div>
 
-  {/* Extra soft glow circle */}
-  <motion.div
-    className="absolute top-1/2 left-1/3 w-64 h-64 bg-accent/10 rounded-full blur-3xl"
-    animate={{ scale: [1, 1.2, 1] }}
-    transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-  />
-</div>
-{/* TITLE */}
+        {/* Extra soft glow circle */}
+        <motion.div
+          className="absolute top-1/2 left-1/3 w-64 h-64 bg-accent/10 rounded-full blur-3xl"
+          animate={{ scale: [1, 1.2, 1] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
+
+      {/* TITLE */}
       <div className="text-center mb-20">
         <h2 className="text-4xl font-extrabold">
           Let’s <span className="text-accent">Talk</span>
         </h2>
+
         <p className="text-gray-400 mt-3">
           Have an idea, project, or opportunity? Drop a message 👇
         </p>
@@ -105,6 +110,7 @@ export default function Contact() {
               <FaEnvelope className="text-accent" />
               sanjuktha36@gmail.com
             </p>
+
             <p>📍 Karur, Tamil Nadu, India</p>
           </div>
         </motion.div>
@@ -121,9 +127,13 @@ export default function Contact() {
         >
           {/* NAME */}
           <div>
-            <label className="text-sm text-gray-400">Your Name</label>
+            <label className="text-sm text-gray-400">
+              Your Name
+            </label>
+
             <div className="flex items-center gap-3 bg-neutral-900 rounded-lg px-4 py-3 mt-1">
               <FaUser className="text-accent" />
+
               <input
                 type="text"
                 name="name"
@@ -136,9 +146,13 @@ export default function Contact() {
 
           {/* EMAIL */}
           <div>
-            <label className="text-sm text-gray-400">Your Email</label>
+            <label className="text-sm text-gray-400">
+              Your Email
+            </label>
+
             <div className="flex items-center gap-3 bg-neutral-900 rounded-lg px-4 py-3 mt-1">
               <FaEnvelope className="text-accent" />
+
               <input
                 type="email"
                 name="email"
@@ -151,9 +165,13 @@ export default function Contact() {
 
           {/* MESSAGE */}
           <div>
-            <label className="text-sm text-gray-400">Message</label>
+            <label className="text-sm text-gray-400">
+              Message
+            </label>
+
             <div className="flex gap-3 bg-neutral-900 rounded-lg px-4 py-3 mt-1">
               <FaCommentDots className="text-accent mt-1" />
+
               <textarea
                 name="message"
                 rows="4"
@@ -173,7 +191,10 @@ export default function Contact() {
                        bg-accent text-black font-semibold py-3 rounded-xl"
           >
             <FaPaperPlane />
-            {status === "sending" ? "Sending..." : "Send Message"}
+
+            {status === "sending"
+              ? "Sending..."
+              : "Send Message"}
           </motion.button>
 
           {/* STATUS */}
@@ -182,6 +203,7 @@ export default function Contact() {
               ✅ Message sent successfully!
             </p>
           )}
+
           {status === "error" && (
             <p className="text-red-400 text-sm text-center">
               ❌ Something went wrong. Try again.
@@ -190,7 +212,7 @@ export default function Contact() {
         </motion.form>
       </div>
 
-      {/* 🌐 CONNECT WITH ME – SEPARATE & CENTERED */}
+      {/* 🌐 CONNECT WITH ME */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -204,52 +226,52 @@ export default function Contact() {
         <div className="flex justify-center gap-6 flex-wrap">
           {/* GitHub */}
           <a
-  href="https://github.com/SakthiSanjuktha"
-  target="_blank"
-  rel="noreferrer"
-  className="glow-border flex items-center gap-2 px-4 py-2 rounded-lg
-             border border-neutral-700 text-gray-300
-             hover:text-accent
-             transition overflow-hidden"
->
-  <FaGithub />
-  GitHub
-</a>
+            href="https://github.com/SakthiSanjuktha"
+            target="_blank"
+            rel="noreferrer"
+            className="glow-border flex items-center gap-2 px-4 py-2 rounded-lg
+                       border border-neutral-700 text-gray-300
+                       hover:text-accent
+                       transition overflow-hidden"
+          >
+            <FaGithub />
+            GitHub
+          </a>
 
           {/* LinkedIn */}
-         <a
-  href="https://www.linkedin.com/in/sakthi-sanjuktha"
-  target="_blank"
-  rel="noreferrer"
-  className="glow-border flex items-center gap-2 px-4 py-2 rounded-lg
-             border border-neutral-700 text-gray-300
-             hover:text-accent
-             transition overflow-hidden"
->
-  <FaLinkedin />
-  LinkedIn
-</a>
+          <a
+            href="https://www.linkedin.com/in/sakthi-sanjuktha"
+            target="_blank"
+            rel="noreferrer"
+            className="glow-border flex items-center gap-2 px-4 py-2 rounded-lg
+                       border border-neutral-700 text-gray-300
+                       hover:text-accent
+                       transition overflow-hidden"
+          >
+            <FaLinkedin />
+            LinkedIn
+          </a>
 
           {/* Resume */}
           <motion.a
-  href="/resume.pdf"
-  download
-  whileHover={{ scale: 1.08 }}
-  whileTap={{ scale: 0.95 }}
-  animate={{
-    boxShadow: [
-      "0 0 15px rgba(20,184,166,0.4)",
-      "0 0 30px rgba(20,184,166,0.9)",
-      "0 0 15px rgba(20,184,166,0.4)",
-    ],
-  }}
-  transition={{ duration: 2, repeat: Infinity }}
-  className="flex items-center gap-2 px-6 py-2 rounded-lg
-             bg-accent text-black font-semibold"
->
-  <FaFileDownload />
-  Resume
-</motion.a>
+            href="/resume.pdf"
+            download
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
+            animate={{
+              boxShadow: [
+                "0 0 15px rgba(20,184,166,0.4)",
+                "0 0 30px rgba(20,184,166,0.9)",
+                "0 0 15px rgba(20,184,166,0.4)",
+              ],
+            }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="flex items-center gap-2 px-6 py-2 rounded-lg
+                       bg-accent text-black font-semibold"
+          >
+            <FaFileDownload />
+            Resume
+          </motion.a>
         </div>
       </motion.div>
     </section>

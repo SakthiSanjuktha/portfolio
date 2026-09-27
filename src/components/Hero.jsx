@@ -6,7 +6,7 @@ import heroImg from "../assets/hero-illustration.svg";
 
 const roles = [
   "AI & Data Science Student",
-  "Web Developer",
+  "Full Stack Developer",
 ];
 
 export default function Hero() {
@@ -123,16 +123,17 @@ export default function Hero() {
           </h1>
 
           <p className="font-sans text-gray-200 text-lg leading-relaxed max-w-xl">
-            I design and develop{" "}
-            <span className="font-heading text-accent font-semibold">
-              modern web applications
-            </span>{" "}
-            and{" "}
-            <span className="font-heading text-[#5eead4] font-bold">
-              data-driven systems
-            </span>{" "}
-            with a strong focus on UI/UX, performance, and real-world usability.
-          </p>
+  I’m an Artificial Intelligence and Data Science undergraduate passionate about
+  building{" "}
+  <span className="font-heading text-accent font-semibold">
+    AI-powered applications
+  </span>{" "}
+  and{" "}
+  <span className="font-heading text-[#5eead4] font-bold">
+    data-driven solutions
+  </span>
+  . I enjoy turning ideas into practical, technology-driven projects.
+</p>
         </motion.div>
 
         {/* RIGHT ILLUSTRATION */}
