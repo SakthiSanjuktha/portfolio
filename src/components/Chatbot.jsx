@@ -5,9 +5,6 @@ import {
   FaTimes,
   FaPaperPlane,
   FaUser,
-  FaGithub,
-  FaLinkedin,
-  FaFileDownload,
 } from "react-icons/fa";
 
 const quickQuestions = [
